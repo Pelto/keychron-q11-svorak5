@@ -279,9 +279,9 @@
       "name": "MAC_SPECIAL",
       "activation": "MO — hold KC_RCMD from MAC_SVORAK only. Swedish keyboard combos (Option+key, Shift+key).",
       "rgb": {
-        "mode": "solid",
+        "mode": "per_key",
         "color": "purple",
-        "scope": "all"
+        "scope": "symbol_keys"
       },
       "knob_l": {
         "press": "_______",
@@ -652,9 +652,9 @@
       "name": "WIN_SPECIAL",
       "activation": "MO — hold KC_RALT from WIN_SVORAK only. Native Swedish keyboard combos.",
       "rgb": {
-        "mode": "solid",
+        "mode": "per_key",
         "color": "purple",
-        "scope": "all"
+        "scope": "symbol_keys"
       },
       "knob_l": {
         "press": "_______",

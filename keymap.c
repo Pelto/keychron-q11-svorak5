@@ -632,8 +632,20 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         rgb_set_fade(led_min, led_max, 83, RGB_YELLOW);  // Space_R → P0
         rgb_set_fade(led_min, led_max, 84, RGB_YELLOW);  // RWin → P.
     } else if (IS_LAYER_ON(WIN_SPECIAL) || IS_LAYER_ON(MAC_SPECIAL)) {
+        // All off, then purple on keys that produce a symbol
+        static const uint8_t special_leds[] = {
+            17, 18, 19, 20, 21,             // Q W E R T  → { } [ ] $
+            59, 60, 61, 62, 63, 65,         // Y U I O P ] → " ? & < > ~
+            24, 25, 26, 27, 28,             // A S D F G  → ; / ( ) |
+            68, 69, 70, 71,                 // J K L Ö    → ^ # " ~
+            32, 33, 34, 35, 36,             // Z X C V B  → : = @ ! backslash
+            76,                             // N          → %
+        };
         for (uint8_t i = led_min; i < led_max; i++) {
-            rgb_set_fade(led_min, led_max, i, RGB_MAGENTA);
+            rgb_set_fade(led_min, led_max, i, RGB_OFF);
+        }
+        for (uint8_t k = 0; k < sizeof(special_leds); k++) {
+            rgb_set_fade(led_min, led_max, special_leds[k], RGB_MAGENTA);
         }
     } else if (IS_LAYER_ON(WIN_QWERTY) || IS_LAYER_ON(MAC_QWERTY)) {
         for (uint8_t i = led_min; i < led_max; i++) {

@@ -93,10 +93,10 @@ Detection happens ~1 second after connection via USB descriptor fingerprinting.
 |-------|------|-----------|-----|
 | 0 | MAC_SVORAK | Default (Mac switch) | Blue |
 | 1 | MAC_QWERTY | Toggle MC_1 | Cyan |
-| 2 | MAC_SPECIAL | Hold Right Cmd | Purple |
+| 2 | MAC_SPECIAL | Hold Right Cmd | Purple (symbol keys only, rest off) |
 | 3 | WIN_SVORAK | Default (Win switch) | Blue |
 | 4 | WIN_QWERTY | Toggle MC_1 | Cyan |
-| 5 | WIN_SPECIAL | Hold Right Alt | Purple |
+| 5 | WIN_SPECIAL | Hold Right Alt | Purple (symbol keys only, rest off) |
 | 6 | NUMPAD | Hold NUMPAD key (double-tap to lock; tap or double-tap to unlock) | Yellow (numpad keys only, rest off) |
 | 7 | MAC_FN | Hold FN (Mac mode) | Off + red F keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav |
 | 8 | WIN_FN | Hold FN (Win mode) | Off + red media keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav |
