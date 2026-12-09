@@ -20,7 +20,9 @@ brew install arm-none-eabi-gcc@8 arm-none-eabi-binutils dfu-util
 > copy into `.build/venv` (see [Pinned versions](#pinned-versions)) so builds
 > don't depend on a system-wide install that can drift or break (e.g. a stale
 > Homebrew venv left behind by a Python upgrade). Only `python3` needs to be
-> on `PATH` to create that venv; macOS already has one.
+> on `PATH` to create that venv; macOS already has one. Every `make` checks
+> that the venv's Python still runs. If an upgrade has removed it (e.g.
+> `python@3.14` → `3.15`), `make` rebuilds the venv from the current `python3`.
 
 **macOS keyboard setup:**
 
