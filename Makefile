@@ -70,16 +70,14 @@ $(MODULES_DIR): | $(QMK_HOME)
 	git clone https://github.com/getreuer/qmk-modules.git $@
 	git -C $@ checkout --detach --quiet $(MODULES_VERSION)
 
-# Isolated venv for the qmk CLI, independent of any system/Homebrew install.
-$(QMK_BIN):
-	python3 -m venv $(QMK_VENV)
-	$(QMK_VENV)/bin/pip install --quiet --upgrade pip
-	$(QMK_VENV)/bin/pip install --quiet qmk==$(QMK_CLI_VERSION)
-
 # Re-sync existing checkouts to the pins above. Without this a version bump is
 # silently ignored until `make clean` — which is exactly how a local build
 # drifts away from what CI produces.
-sync: | $(QMK_HOME) $(MODULES_DIR) $(QMK_BIN)
+#
+# `sync` also creates and repairs the isolated qmk CLI venv. That isn't a file
+# target on $(QMK_BIN): a file target only fires when the venv is missing, not
+# when it's still there but its interpreter is gone.
+sync: | $(QMK_HOME) $(MODULES_DIR)
 	@if [ "$$(git -C $(QMK_HOME) describe --tags --exact-match 2>/dev/null)" != "$(QMK_VERSION)" ]; then \
 	  echo "==> qmk_firmware -> $(QMK_VERSION)"; \
 	  git -C $(QMK_HOME) fetch --depth 1 origin tag $(QMK_VERSION); \
@@ -91,6 +89,16 @@ sync: | $(QMK_HOME) $(MODULES_DIR) $(QMK_BIN)
 	  git -C $(MODULES_DIR) fetch --quiet origin; \
 	  git -C $(MODULES_DIR) checkout --detach --quiet $(MODULES_VERSION); \
 	  rm -rf $(QMK_HOME)/.build; \
+	fi
+	@# A venv links to the python3 that created it. When that interpreter goes
+	@# away (e.g. Homebrew upgrades python@3.14 -> 3.15), every script in the
+	@# venv fails with "bad interpreter", pip included. Rebuild it from the
+	@# current python3 instead of reinstalling into it. Also covers first run.
+	@if ! $(QMK_VENV)/bin/python -c '' 2>/dev/null; then \
+	  echo "==> qmk venv -> $$(python3 --version)"; \
+	  rm -rf $(QMK_VENV) && \
+	  python3 -m venv $(QMK_VENV) && \
+	  $(QMK_VENV)/bin/pip install --quiet --upgrade pip; \
 	fi
 	@if [ "$$($(QMK_BIN) --version 2>/dev/null)" != "$(QMK_CLI_VERSION)" ]; then \
 	  echo "==> qmk cli -> $(QMK_CLI_VERSION)"; \
