@@ -19,7 +19,7 @@ QMK_HOME ?= $(CURDIR)/.build/qmk_firmware
 
 # Pinned sources. Bump these to upgrade — `make` re-syncs an existing checkout
 # on the next build, no `make clean` required.
-QMK_VERSION ?= 0.34.4
+QMK_VERSION ?= 0.34.8
 # getreuer/qmk-modules publishes no tags, so pin the commit.
 MODULES_VERSION ?= 8c55ac1c5d547d1ff324ae2834b26f2075222c97
 # The `qmk` CLI (PyPI package "qmk"), pinned into a local venv rather than

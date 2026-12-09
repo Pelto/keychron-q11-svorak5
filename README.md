@@ -71,7 +71,7 @@ pinned in the `Makefile`:
 
 | Pin                | Value                                               |
 |--------------------|------------------------------------------------------|
-| `QMK_VERSION`      | `0.34.4`                                            |
+| `QMK_VERSION`      | `0.34.8`                                            |
 | `MODULES_VERSION`  | `8c55ac1` — `getreuer/qmk-modules` (`socd_cleaner`) |
 | `QMK_CLI_VERSION`  | `1.2.0` — installed into `.build/venv`              |
 
