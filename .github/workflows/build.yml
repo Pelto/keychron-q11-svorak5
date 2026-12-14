@@ -35,6 +35,17 @@ jobs:
       - name: Compile firmware
         run: make compile
 
+      # The README shows docs/keymap/*.svg; fail if keymap.c changed without
+      # them being redrawn (`make draw`, then commit the SVGs).
+      - name: Check layer diagrams are up to date
+        run: |
+          make draw
+          git add --intent-to-add docs/keymap
+          git diff --exit-code --stat -- docs/keymap || {
+            echo "::error::docs/keymap is out of date. Run 'make draw' and commit the result."
+            exit 1
+          }
+
       - name: Upload firmware
         uses: actions/upload-artifact@v7
         with:

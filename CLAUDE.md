@@ -22,3 +22,8 @@ The Win layers use native Swedish keyboard combos (AltGr+key, Shift+key) — sam
 When modifying layers, keycodes, or behaviors, always update:
 - `README.md` — user-facing docs
 - `docs/layout.json` — machine-readable layout documentation
+- `docs/keymap/*.svg` — run `make draw` to redraw the layer diagrams (CI fails if
+  they are out of date). A new keycode needs a label in `LABELS` in
+  `scripts/draw_keymap.py`; a new layer needs adding to `LAYER_NAMES` (and
+  `PARENTS` if it sits on top of another layer). Symbol macros (`U_*`/`UW_*`)
+  are labelled from their `// x` comment in `keymap.c`.

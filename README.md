@@ -61,6 +61,7 @@ make flash        # build and flash (repeat for each half)
 | Command          | Description                                     |
 |------------------|-------------------------------------------------|
 | `make compiledb` | Generate `compile_commands.json` for editor LSP |
+| `make draw`      | Redraw the layer diagrams in `docs/keymap/` (keymap-drawer) |
 | `make lint`      | Run QMK lint on the keymap                      |
 | `make clean`     | Remove `.build/` directory and generated files  |
 
@@ -74,6 +75,7 @@ pinned in the `Makefile`:
 | `QMK_VERSION`      | `0.34.8`                                            |
 | `MODULES_VERSION`  | `8c55ac1` — `getreuer/qmk-modules` (`socd_cleaner`, `orbital_mouse`) |
 | `QMK_CLI_VERSION`  | `1.2.0` — installed into `.build/venv`              |
+| `KEYMAP_DRAWER_VERSION` | `0.23.0` — installed into `.build/drawer-venv` (`make draw` only) |
 
 CI builds by running `make compile`, so GitHub Actions and a local build use the
 same sources and steps. Bump a pin and the next `make` re-syncs `.build/`
@@ -119,7 +121,15 @@ indicators (Caps Lock, OS arrows, SOCD) are not affected by the fade.
 
 See `docs/layout.json` for the full machine-readable layout definition.
 
+The diagrams in this section are drawn from `keymap.c` by
+[keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`make draw`), one
+SVG per layer in `docs/keymap/`. Highlighted keys are the ones you hold to reach
+the layer; blank keys fall through to the layer below. The Mac layers are shown;
+each Win layer has the same layout (all 14 are in `docs/keymap/`).
+
 ### Svorak base layer (Swedish ISO)
+
+![Svorak base layer](docs/keymap/mac_svorak.svg)
 
 ```
  §  1  2  3  4  5  6  7  8  9  0  +  `
@@ -140,6 +150,8 @@ See `docs/layout.json` for the full machine-readable layout definition.
 
 ### SPECIAL layer (hold Right Cmd / Right Alt)
 
+![SPECIAL layer](docs/keymap/mac_special.svg)
+
 Programming symbols via native Swedish keyboard combos (same layout on Mac and Win):
 
 ```
@@ -149,6 +161,8 @@ Programming symbols via native Swedish keyboard combos (same layout on Mac and W
 ```
 
 ### NUMPAD layer (hold NUMPAD key or `<>` key)
+
+![NUMPAD layer](docs/keymap/numpad.svg)
 
 ```
                /  *  -
@@ -168,6 +182,12 @@ OS-slider flip or auto-detected OS change also clears the lock.
 While the key is held, the right knob also switches from volume to zoom — see [Encoders](#encoders).
 
 ### FN layer (hold FN)
+
+![FN layer (Mac)](docs/keymap/mac_fn.svg)
+
+On Windows the top row has the media keys instead of F1–F12:
+
+![FN layer (Win)](docs/keymap/win_fn.svg)
 
 Mac and Win have separate layers with identical layout but OS-specific shortcuts.
 
@@ -235,6 +255,8 @@ left click.
 
 ### MOUSE layer (hold FN + Left Shift)
 
+![MOUSE layer](docs/keymap/mouse.svg)
+
 Move the mouse pointer from the keyboard with
 [Orbital Mouse](https://getreuer.info/posts/keyboards/orbital-mouse). Hold FN,
 then hold Left Shift: the IJKL keys that are arrows on the FN layer now steer
@@ -268,6 +290,10 @@ Shift+arrows, so text selection with the FN arrows keeps working.
 
 ### Thumb modifier layers (hold Left or Right Space)
 
+![Left Space mods (Mac)](docs/keymap/mac_mod_l.svg)
+
+![Right Space mods (Mac)](docs/keymap/mac_mod_r.svg)
+
 Home row modifier layers for one-handed shortcuts. Hold a space key to activate modifiers on that side, then press a key with the other hand.
 
 **Cmd (Mac) and Ctrl (Win) are on the same physical finger (index)**, and **Opt (Mac) and Alt (Win) are on the same finger (ring)** — matching standard keyboard conventions and preserving muscle memory across platforms.
@@ -285,6 +311,8 @@ Home row modifier layers for one-handed shortcuts. Hold a space key to activate 
 Tap either space as normal to type a space character.
 
 ### QWERTY layer (toggle MC_1)
+
+![QWERTY layer](docs/keymap/mac_qwerty.svg)
 
 Standard QWERTY overlay for gaming. Toggle again to return to Svorak.
 
