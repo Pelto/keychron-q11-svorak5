@@ -2,7 +2,7 @@
 
 Custom QMK keymap for the Keychron Q11 (ISO encoder) with Swedish Dvorak (Svorak) layout and a special character layer for programming symbols. Both Mac and Windows use native Swedish keyboard combos.
 
-**Hardware:** STM32L432 — 256 KB flash, 64 KB RAM. The STM32 DFU bootloader lives in system ROM (not flash). QMK reserves 4 KB for EEPROM wear-leveling, leaving **252 KB** for firmware. Current build: ~60 KB (~24%).
+**Hardware:** STM32L432 — 256 KB flash, 64 KB RAM. The STM32 DFU bootloader lives in system ROM (not flash). QMK reserves 4 KB for EEPROM wear-leveling, leaving **252 KB** for firmware. Current build: ~62 KB (~25%).
 
 ## Flashing
 
@@ -72,7 +72,7 @@ pinned in the `Makefile`:
 | Pin                | Value                                               |
 |--------------------|------------------------------------------------------|
 | `QMK_VERSION`      | `0.34.8`                                            |
-| `MODULES_VERSION`  | `8c55ac1` — `getreuer/qmk-modules` (`socd_cleaner`) |
+| `MODULES_VERSION`  | `8c55ac1` — `getreuer/qmk-modules` (`socd_cleaner`, `orbital_mouse`) |
 | `QMK_CLI_VERSION`  | `1.2.0` — installed into `.build/venv`              |
 
 CI builds by running `make compile`, so GitHub Actions and a local build use the
@@ -106,6 +106,7 @@ Detection happens ~1 second after connection via USB descriptor fingerprinting.
 | 10 | MAC_MOD_R | Hold Right Space (Mac) | Off + colored home row mods |
 | 11 | WIN_MOD_L | Hold Left Space (Win) | Off + colored home row mods |
 | 12 | WIN_MOD_R | Hold Right Space (Win) | Off + colored home row mods |
+| 13 | MOUSE | Hold FN, then hold Left Shift | Off + cyan steering/clicks, green scroll, yellow slow/fast, magenta double-click/drag |
 
 The physical arrow keys in the bottom-right corner always show the OS mode:
 **purple** = Mac, **red** = Windows. This indicator is visible on every layer.
@@ -223,6 +224,7 @@ Bspc  ↑  Del
 | L | → | → |
 | Right Cmd / Right Alt (SPECIAL key) | Left click | Left click |
 | Right FN | Right click | Right click |
+| Left Shift | Hold for the [MOUSE layer](#mouse-layer-hold-fn--left-shift) | Same |
 
 **Mouse clicks:** hold the left FN key with your left thumb, and the two right
 thumb keys next to the right space bar become left click (SPECIAL key) and
@@ -230,6 +232,39 @@ right click (right FN key), so you can click under the mouse pointer without
 leaving the keyboard. Both light up cyan. Because the clicks live on the FN
 layer, holding the *right* FN key and pressing the SPECIAL key also gives a
 left click.
+
+### MOUSE layer (hold FN + Left Shift)
+
+Move the mouse pointer from the keyboard with
+[Orbital Mouse](https://getreuer.info/posts/keyboards/orbital-mouse). Hold FN,
+then hold Left Shift: the IJKL keys that are arrows on the FN layer now steer
+the pointer. Same on Mac and Windows.
+
+The pointer has a *heading* (the direction it faces). I and K move it forward
+and backward along that heading; J and L turn it left and right. Hold I and tap
+J/L to curve, or hold J/L to spin in place and then press I to go.
+
+```
+ Y=Dbl  U=Wh↑  I=Fwd  O=Wh↓
+ H=Slow J=←turn K=Back L=turn→ Ö=Fast
+        N=Hold M=Release
+```
+
+| Key | Action |
+|-----|--------|
+| I | Move forward |
+| K | Move backward |
+| J / L | Steer left / right |
+| U / O | Scroll up / down |
+| H | Slow mode while held (precise aiming) |
+| Ö | Fast mode while held |
+| Y | Double click |
+| N | Hold mouse button down (start a drag) |
+| M | Release mouse button (end the drag) |
+| SPECIAL key / Right FN | Left click / Right click (from the FN layer) |
+
+Order matters: **FN then Shift** gives the mouse. **Shift then FN** still gives
+Shift+arrows, so text selection with the FN arrows keeps working.
 
 ### Thumb modifier layers (hold Left or Right Space)
 

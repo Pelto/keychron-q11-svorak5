@@ -5,7 +5,11 @@
       "enabled": true,
       "description": "White flash on keypress that fades back to layer base color over ~400 ms",
       "duration_ms": 400,
-      "excludes": ["caps_lock_indicator", "os_indicator", "socd_indicator"]
+      "excludes": [
+        "caps_lock_indicator",
+        "os_indicator",
+        "socd_indicator"
+      ]
     }
   },
   "encoder_overrides": [
@@ -994,7 +998,7 @@
         "KC_HOME": "_______"
       },
       "row4": {
-        "KC_LSFT": "_______",
+        "KC_LSFT": "MO(MOUSE)",
         "KC_NUBS": "_______",
         "KC_Z": "LGUI(KC_Z)",
         "KC_X": "SGUI(KC_Z)",
@@ -1126,7 +1130,7 @@
         "KC_HOME": "_______"
       },
       "row4": {
-        "KC_LSFT": "_______",
+        "KC_LSFT": "MO(MOUSE)",
         "KC_NUBS": "_______",
         "KC_Z": "LCTL(KC_Z)",
         "KC_X": "LCTL(KC_Y)",
@@ -1162,8 +1166,7 @@
         "MC_4": "_______",
         "MC_5": "_______"
       }
-    }
-    ,
+    },
     {
       "id": 9,
       "name": "MAC_MOD_L",
@@ -1239,6 +1242,39 @@
         "KC_K": "KC_RGUI",
         "KC_L": "KC_RALT",
         "KC_SCLN": "KC_RSFT"
+      }
+    },
+    {
+      "id": 13,
+      "name": "MOUSE",
+      "activation": "MO — hold Left Shift while MAC_FN or WIN_FN is active (hold FN first, then Left Shift). Holding Shift first and then FN still gives Shift+arrows for text selection.",
+      "note": "Orbital Mouse (getreuer/orbital_mouse module, replaces QMK Mouse Keys). The pointer has a heading: forward/backward move along it, steer left/right rotate it. Same on Mac and Win. Clicks fall through to the FN layer (KC_RCMD/KC_RALT = MS_BTN1 left click, MO_FN1 = MS_BTN2 right click).",
+      "rgb": {
+        "mode": "custom",
+        "base": "off",
+        "steering_ijkl": "cyan",
+        "scroll": "green",
+        "slow_fast": "yellow",
+        "double_click_drag": "magenta",
+        "clicks": "cyan",
+        "left_shift_held": "cyan"
+      },
+      "row2": {
+        "KC_Y": "OM_DBLS",
+        "KC_U": "OM_W_U",
+        "KC_I": "OM_U",
+        "KC_O": "OM_W_D"
+      },
+      "row3": {
+        "KC_H": "OM_SLOW",
+        "KC_J": "OM_L",
+        "KC_K": "OM_D",
+        "KC_L": "OM_R",
+        "KC_SCLN": "OM_FAST"
+      },
+      "row4": {
+        "KC_N": "OM_HLDS",
+        "KC_M": "OM_RELS"
       }
     }
   ]
