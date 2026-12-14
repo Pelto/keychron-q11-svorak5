@@ -4,6 +4,7 @@
 #   make              build firmware
 #   make flash        build and flash to keyboard
 #   make compiledb    generate compile_commands.json for editor LSP
+#   make draw         redraw the layer diagrams in docs/keymap/ (keymap-drawer)
 #   make clean        remove build artifacts
 #
 # First run will clone qmk_firmware and set up the qmk CLI venv (~2 min).
@@ -34,6 +35,11 @@ MODULES_DIR ?= $(QMK_HOME)/modules/getreuer
 QMK_VENV ?= $(CURDIR)/.build/venv
 QMK_BIN  ?= $(QMK_VENV)/bin/qmk
 
+# keymap-drawer (PyPI) for `make draw`, in its own venv so its dependencies
+# can't clash with the qmk CLI's.
+KEYMAP_DRAWER_VERSION ?= 0.23.0
+DRAWER_VENV ?= $(CURDIR)/.build/drawer-venv
+
 # Point the qmk CLI (compiledb, lint) at this pinned tree rather than whatever
 # checkout `qmk config` names globally.
 export QMK_HOME
@@ -52,7 +58,7 @@ endif
 KEYMAP_DIR := $(QMK_HOME)/keyboards/$(KEYBOARD)/keymaps/$(KEYMAP)
 SRC_FILES  := keymap.c keymap.json config.h rules.mk
 
-.PHONY: all compile flash compiledb lint link sync clean
+.PHONY: all compile flash compiledb lint link sync draw clean
 
 all: compile
 
@@ -144,6 +150,21 @@ db = [e for e in db if e['file'] != user_keymap]; \
 args = list(template['arguments']) + ['-include', 'community_modules_introspection.h']; \
 db.append({'arguments': args, 'directory': template['directory'], 'file': user_keymap}); \
 db_path.write_text(json.dumps(db, indent=2))"
+
+# Draw every layer to docs/keymap/<layer>.svg. c2json runs with --no-cpp so
+# symbol macros keep their names (U_LCBR), which the script labels from their
+# `// {` comments in keymap.c. `qmk info` supplies the physical key positions
+# from the pinned QMK tree, so no network lookup is needed.
+draw: link
+	@if [ "$$($(DRAWER_VENV)/bin/python -m pip show keymap-drawer 2>/dev/null | sed -n 's/^Version: //p')" != "$(KEYMAP_DRAWER_VERSION)" ]; then \
+	  echo "==> keymap-drawer -> $(KEYMAP_DRAWER_VERSION)"; \
+	  python3 -m venv $(DRAWER_VENV) && \
+	  $(DRAWER_VENV)/bin/python -m pip install --quiet keymap-drawer==$(KEYMAP_DRAWER_VERSION); \
+	fi
+	$(QMK_BIN) c2json --no-cpp -kb $(KEYBOARD) -km $(KEYMAP) $(KEYMAP_DIR)/keymap.c -o $(CURDIR)/.build/keymap-c2json.json
+	$(QMK_BIN) info -kb $(KEYBOARD) -f json > $(CURDIR)/.build/keyboard-info.json
+	@mkdir -p docs/keymap
+	$(DRAWER_VENV)/bin/python scripts/draw_keymap.py .build/keymap-c2json.json .build/keyboard-info.json docs/keymap
 
 clean:
 	rm -rf .build compile_commands.json
