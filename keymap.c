@@ -14,6 +14,7 @@
 //  10: MAC_MOD_R   — Right home row mods: J=Cmd K=Ctrl L=Opt Ö=Shift (hold Right Space, Mac)
 //  11: WIN_MOD_L   — Left home row mods: A=Shift S=Alt D=Win F=Ctrl (hold Left Space, Win)
 //  12: WIN_MOD_R   — Right home row mods: J=Ctrl K=Win L=Alt Ö=Shift (hold Right Space, Win)
+//  13: MOUSE       — Orbital Mouse: steer the pointer with IJKL (hold FN, then Left Shift)
 //
 // Mac setup required:
 //   System Preferences → Keyboard → Input Sources → "Swedish" (or "Swedish – Pro")
@@ -42,6 +43,7 @@ enum layers {
     MAC_MOD_R,
     WIN_MOD_L,
     WIN_MOD_R,
+    MOUSE,
 };
 
 // ──────────────────────────────────────────────
@@ -217,26 +219,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // ── MAC FN LAYER ─────────────────────────────────────────────────────────────────
 // Left:  Q/W/E=Ins/Home/PgUp  R=Refresh  A/S/D=Del/End/PgDn  F=SelAll  Z/X=Undo/Redo  C/V/B=Copy/Paste/Cut
 // Right: U=Bspc  I=Up  O=Del  J=Left  K=Down  L=Right  N=WordLeft  M=WordRight
+// Thumb: right SPECIAL key=Left click  right FN key=Right click
+// Left Shift: hold for the MOUSE layer (IJKL move the pointer)
 [MAC_FN] = LAYOUT_92_iso(
     KC_TRNS, KC_TRNS, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_TRNS, KC_TRNS, KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,
     KC_TRNS, KC_TRNS, KC_INS,  KC_HOME, KC_PGUP, LGUI(KC_R), KC_TRNS, KC_TRNS, KC_BSPC, KC_UP,   KC_DEL,  KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS,
     KC_TRNS, KC_TRNS, KC_DEL,  KC_END,  KC_PGDN, LGUI(KC_A), KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS,
-    KC_TRNS, KC_TRNS, KC_TRNS, LGUI(KC_Z), SGUI(KC_Z), LGUI(KC_C), LGUI(KC_V), LGUI(KC_X), LALT(KC_LEFT), LALT(KC_RGHT), KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS,
-    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+    KC_TRNS, MO(MOUSE), KC_TRNS, LGUI(KC_Z), SGUI(KC_Z), LGUI(KC_C), LGUI(KC_V), LGUI(KC_X), LALT(KC_LEFT), LALT(KC_RGHT), KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          MS_BTN1, MS_BTN2, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
 // ── WIN FN LAYER ─────────────────────────────────────────────────────────────────
 // Top row: Brightness, Mission Ctl, Launchpad, RGB, Media, Volume (same as Mac base)
 // Left:  Q/W/E=Ins/Home/PgUp  R=Refresh  A/S/D=Del/End/PgDn  F=SelAll  Z/X=Undo/Redo  C/V/B=Copy/Paste/Cut
 // Right: U=Bspc  I=Up  O=Del  J=Left  K=Down  L=Right  N=WordLeft  M=WordRight
+// Thumb: right SPECIAL key=Left click  right FN key=Right click
+// Left Shift: hold for the MOUSE layer (IJKL move the pointer)
 [WIN_FN] = LAYOUT_92_iso(
     KC_TRNS, KC_TRNS, KC_BRID, KC_BRIU, KC_MCTL, KC_LPAD, RM_VALD, RM_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, KC_TRNS, KC_TRNS, KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,
     KC_TRNS, KC_TRNS, KC_INS,  KC_HOME, KC_PGUP, LCTL(KC_R), KC_TRNS, KC_TRNS, KC_BSPC, KC_UP,   KC_DEL,  KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS,
     KC_TRNS, KC_TRNS, KC_DEL,  KC_END,  KC_PGDN, LCTL(KC_A), KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS,
-    KC_TRNS, KC_TRNS, KC_TRNS, LCTL(KC_Z), LCTL(KC_Y), LCTL(KC_C), LCTL(KC_V), LCTL(KC_X), LCTL(KC_LEFT), LCTL(KC_RGHT), KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS,
-    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+    KC_TRNS, MO(MOUSE), KC_TRNS, LCTL(KC_Z), LCTL(KC_Y), LCTL(KC_C), LCTL(KC_V), LCTL(KC_X), LCTL(KC_LEFT), LCTL(KC_RGHT), KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          MS_BTN1, MS_BTN2, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
 // ── MAC MOD LEFT ─────────────────────────────────────────────────────────────────
@@ -280,6 +286,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_RCTL, KC_RGUI, KC_RALT, KC_RSFT, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS, KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+),
+
+// ── MOUSE ────────────────────────────────────────────────────────────────────────
+// Hold FN, then hold Left Shift. Same on Mac and Win (mouse reports are OS-neutral).
+// Orbital Mouse (getreuer/orbital_mouse): the pointer has a heading.
+//   I = forward  K = backward  J = steer left  L = steer right   (where FN has arrows)
+//   U / O = scroll up / down   H = slow (precise)   Ö = fast
+//   Y = double click   N = hold button (start drag)   M = release button
+// Clicks fall through to the FN layer: right SPECIAL key = left, right FN = right.
+[MOUSE] = LAYOUT_92_iso(
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, OM_DBLS, OM_W_U,  OM_U,    OM_W_D,  KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, OM_SLOW, OM_L,    OM_D,    OM_R,    OM_FAST, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, OM_HLDS, OM_RELS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS, KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
@@ -559,6 +581,25 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         rgb_set_fade(led_min, led_max, 69, RGB_GREEN);   // K → Ctrl (Mac) / Win (Win)
         rgb_set_fade(led_min, led_max, 70, RGB_MAGENTA); // L → Opt (Mac) / Alt (Win)
         rgb_set_fade(led_min, led_max, 71, RGB_BLUE);    // Ö → Shift
+    } else if (IS_LAYER_ON(MOUSE)) {
+        // All off, then mouse controls in cyan
+        for (uint8_t i = led_min; i < led_max; i++) {
+            rgb_set_fade(led_min, led_max, i, RGB_OFF);
+        }
+        rgb_set_fade(led_min, led_max, 61, RGB_CYAN);    // I → Forward
+        rgb_set_fade(led_min, led_max, 68, RGB_CYAN);    // J → Steer left
+        rgb_set_fade(led_min, led_max, 69, RGB_CYAN);    // K → Backward
+        rgb_set_fade(led_min, led_max, 70, RGB_CYAN);    // L → Steer right
+        rgb_set_fade(led_min, led_max, 60, RGB_GREEN);   // U → Scroll up
+        rgb_set_fade(led_min, led_max, 62, RGB_GREEN);   // O → Scroll down
+        rgb_set_fade(led_min, led_max, 67, RGB_YELLOW);  // H → Slow
+        rgb_set_fade(led_min, led_max, 71, RGB_YELLOW);  // Ö → Fast
+        rgb_set_fade(led_min, led_max, 59, RGB_MAGENTA); // Y → Double click
+        rgb_set_fade(led_min, led_max, 76, RGB_MAGENTA); // N → Hold button (drag)
+        rgb_set_fade(led_min, led_max, 77, RGB_MAGENTA); // M → Release button
+        rgb_set_fade(led_min, led_max, 84, RGB_CYAN);    // SPECIAL key → Left click
+        rgb_set_fade(led_min, led_max, 85, RGB_CYAN);    // Right FN key → Right click
+        rgb_set_fade(led_min, led_max, 30, RGB_CYAN);    // Left Shift (held) → layer key
     } else if (IS_LAYER_ON(MAC_FN) || IS_LAYER_ON(WIN_FN)) {
         // All off, then per-function colors on active keys
         for (uint8_t i = led_min; i < led_max; i++) {
@@ -591,6 +632,9 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         // Word navigation: N/M → green
         rgb_set_fade(led_min, led_max, 76, RGB_GREEN);   // N → Word Left
         rgb_set_fade(led_min, led_max, 77, RGB_GREEN);   // M → Word Right
+        // Mouse clicks on right thumb keys → cyan
+        rgb_set_fade(led_min, led_max, 84, RGB_CYAN);    // SPECIAL key → Left click
+        rgb_set_fade(led_min, led_max, 85, RGB_CYAN);    // Right FN key → Right click
         // F keys / media keys on top row
         // Mac FN: F1-F12 (red)  Win FN: media/brightness (red)
         rgb_set_fade(led_min, led_max,  1, RGB_RED);  // F1 / BriDn
