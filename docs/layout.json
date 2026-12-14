@@ -913,7 +913,8 @@
         "edit_bspc_del": "red",
         "edit_shortcuts": "red",
         "undo_redo": "green",
-        "word_nav": "green"
+        "word_nav": "green",
+        "mouse_clicks": "cyan"
       },
       "knob_l": {
         "press": "_______",
@@ -1015,8 +1016,8 @@
         "MO_FN": "_______",
         "KC_SPC_L": "_______",
         "KC_SPC_R": "_______",
-        "KC_RCMD": "_______",
-        "MO_FN1": "_______",
+        "KC_RCMD": "MS_BTN1",
+        "MO_FN1": "MS_BTN2",
         "KC_RCTL": "_______",
         "KC_LEFT": "_______",
         "KC_DOWN": "_______",
@@ -1044,7 +1045,8 @@
         "edit_bspc_del": "red",
         "edit_shortcuts": "red",
         "undo_redo": "green",
-        "word_nav": "green"
+        "word_nav": "green",
+        "mouse_clicks": "cyan"
       },
       "knob_l": {
         "press": "_______",
@@ -1146,8 +1148,8 @@
         "MO_FN": "_______",
         "KC_SPC_L": "_______",
         "KC_SPC_R": "_______",
-        "KC_RALT": "_______",
-        "MO_FN1": "_______",
+        "KC_RALT": "MS_BTN1",
+        "MO_FN1": "MS_BTN2",
         "KC_RCTL": "_______",
         "KC_LEFT": "_______",
         "KC_DOWN": "_______",

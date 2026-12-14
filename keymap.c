@@ -217,26 +217,28 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // ── MAC FN LAYER ─────────────────────────────────────────────────────────────────
 // Left:  Q/W/E=Ins/Home/PgUp  R=Refresh  A/S/D=Del/End/PgDn  F=SelAll  Z/X=Undo/Redo  C/V/B=Copy/Paste/Cut
 // Right: U=Bspc  I=Up  O=Del  J=Left  K=Down  L=Right  N=WordLeft  M=WordRight
+// Thumb: right SPECIAL key=Left click  right FN key=Right click
 [MAC_FN] = LAYOUT_92_iso(
     KC_TRNS, KC_TRNS, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_TRNS, KC_TRNS, KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,
     KC_TRNS, KC_TRNS, KC_INS,  KC_HOME, KC_PGUP, LGUI(KC_R), KC_TRNS, KC_TRNS, KC_BSPC, KC_UP,   KC_DEL,  KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS,
     KC_TRNS, KC_TRNS, KC_DEL,  KC_END,  KC_PGDN, LGUI(KC_A), KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, LGUI(KC_Z), SGUI(KC_Z), LGUI(KC_C), LGUI(KC_V), LGUI(KC_X), LALT(KC_LEFT), LALT(KC_RGHT), KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS,
-    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          MS_BTN1, MS_BTN2, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
 // ── WIN FN LAYER ─────────────────────────────────────────────────────────────────
 // Top row: Brightness, Mission Ctl, Launchpad, RGB, Media, Volume (same as Mac base)
 // Left:  Q/W/E=Ins/Home/PgUp  R=Refresh  A/S/D=Del/End/PgDn  F=SelAll  Z/X=Undo/Redo  C/V/B=Copy/Paste/Cut
 // Right: U=Bspc  I=Up  O=Del  J=Left  K=Down  L=Right  N=WordLeft  M=WordRight
+// Thumb: right SPECIAL key=Left click  right FN key=Right click
 [WIN_FN] = LAYOUT_92_iso(
     KC_TRNS, KC_TRNS, KC_BRID, KC_BRIU, KC_MCTL, KC_LPAD, RM_VALD, RM_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, KC_TRNS, KC_TRNS, KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,
     KC_TRNS, KC_TRNS, KC_INS,  KC_HOME, KC_PGUP, LCTL(KC_R), KC_TRNS, KC_TRNS, KC_BSPC, KC_UP,   KC_DEL,  KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS,
     KC_TRNS, KC_TRNS, KC_DEL,  KC_END,  KC_PGDN, LCTL(KC_A), KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, LCTL(KC_Z), LCTL(KC_Y), LCTL(KC_C), LCTL(KC_V), LCTL(KC_X), LCTL(KC_LEFT), LCTL(KC_RGHT), KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS,
-    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS,                    KC_TRNS,          MS_BTN1, MS_BTN2, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 ),
 
 // ── MAC MOD LEFT ─────────────────────────────────────────────────────────────────
@@ -591,6 +593,9 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         // Word navigation: N/M → green
         rgb_set_fade(led_min, led_max, 76, RGB_GREEN);   // N → Word Left
         rgb_set_fade(led_min, led_max, 77, RGB_GREEN);   // M → Word Right
+        // Mouse clicks on right thumb keys → cyan
+        rgb_set_fade(led_min, led_max, 84, RGB_CYAN);    // SPECIAL key → Left click
+        rgb_set_fade(led_min, led_max, 85, RGB_CYAN);    // Right FN key → Right click
         // F keys / media keys on top row
         // Mac FN: F1-F12 (red)  Win FN: media/brightness (red)
         rgb_set_fade(led_min, led_max,  1, RGB_RED);  // F1 / BriDn
