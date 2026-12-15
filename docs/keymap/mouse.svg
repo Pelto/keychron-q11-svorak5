@@ -355,9 +355,8 @@ path.combo { stroke: #7f7f7f; }
 <g transform="translate(26, 247)" class="key trans keypos-64">
 <rect rx="6" ry="6" x="-24" y="-24" width="48" height="48" class="key trans"/>
 </g>
-<g transform="translate(98, 247)" class="key held keypos-65">
-<rect rx="6" ry="6" x="-30" y="-24" width="61" height="48" class="key held"/>
-<text x="0" y="0" class="key held tap">Mouse</text>
+<g transform="translate(98, 247)" class="key trans keypos-65">
+<rect rx="6" ry="6" x="-30" y="-24" width="61" height="48" class="key trans"/>
 </g>
 <g transform="translate(156, 247)" class="key trans keypos-66">
 <rect rx="6" ry="6" x="-24" y="-24" width="48" height="48" class="key trans"/>
@@ -416,8 +415,9 @@ path.combo { stroke: #7f7f7f; }
 <rect rx="6" ry="6" x="-30" y="-24" width="61" height="48" class="key held"/>
 <text x="0" y="0" class="key held tap">Fn</text>
 </g>
-<g transform="translate(384, 299)" class="key trans keypos-84">
-<rect rx="6" ry="6" x="-56" y="-24" width="113" height="48" class="key trans"/>
+<g transform="translate(384, 299)" class="key held keypos-84">
+<rect rx="6" ry="6" x="-56" y="-24" width="113" height="48" class="key held"/>
+<text x="0" y="0" class="key held tap">Mouse</text>
 </g>
 <g transform="translate(552, 299)" class="key trans keypos-85">
 <rect rx="6" ry="6" x="-70" y="-24" width="139" height="48" class="key trans"/>

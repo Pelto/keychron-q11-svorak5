@@ -102,13 +102,13 @@ Detection happens ~1 second after connection via USB descriptor fingerprinting.
 | 4 | WIN_QWERTY | Toggle MC_1 | Cyan |
 | 5 | WIN_SPECIAL | Hold Right Alt | Purple (symbol keys only, rest off) |
 | 6 | NUMPAD | Hold NUMPAD key (double-tap to lock; tap or double-tap to unlock) | Yellow (numpad keys only, rest off) |
-| 7 | MAC_FN | Hold FN (Mac mode) | Off + red F keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks |
-| 8 | WIN_FN | Hold FN (Win mode) | Off + red media keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks |
+| 7 | MAC_FN | Hold FN (Mac mode) | Off + red F keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks, dim cyan Left Space (mouse) |
+| 8 | WIN_FN | Hold FN (Win mode) | Off + red media keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks, dim cyan Left Space (mouse) |
 | 9 | MAC_MOD_L | Hold Left Space (Mac) | Off + colored home row mods |
 | 10 | MAC_MOD_R | Hold Right Space (Mac) | Off + colored home row mods |
 | 11 | WIN_MOD_L | Hold Left Space (Win) | Off + colored home row mods |
 | 12 | WIN_MOD_R | Hold Right Space (Win) | Off + colored home row mods |
-| 13 | MOUSE | Hold FN, then hold Left Shift | Off + cyan steering/clicks, green scroll, yellow slow/fast, magenta double-click/drag |
+| 13 | MOUSE | Hold FN, then hold Left Space | Off + cyan steering/clicks, green scroll, yellow slow/fast, magenta double-click/drag |
 
 The physical arrow keys in the bottom-right corner always show the OS mode:
 **purple** = Mac, **red** = Windows. This indicator is visible on every layer.
@@ -244,22 +244,23 @@ Bspc  ↑  Del
 | L | → | → |
 | Right Cmd / Right Alt (SPECIAL key) | Left click | Left click |
 | Right FN | Right click | Right click |
-| Left Shift | Hold for the [MOUSE layer](#mouse-layer-hold-fn--left-shift) | Same |
+| Left Space | Hold for the [MOUSE layer](#mouse-layer-hold-fn--left-space) | Same |
+| Left Shift | Plain Shift (hold with the arrows to select text) | Same |
 
 **Mouse clicks:** hold the left FN key with your left thumb, and the two right
 thumb keys next to the right space bar become left click (SPECIAL key) and
 right click (right FN key), so you can click under the mouse pointer without
 leaving the keyboard. Both light up cyan. Because the clicks live on the FN
 layer, holding the *right* FN key and pressing the SPECIAL key also gives a
-left click.
+left click. Left Space glows dim cyan as a hint that holding it opens the mouse layer.
 
-### MOUSE layer (hold FN + Left Shift)
+### MOUSE layer (hold FN + Left Space)
 
 ![MOUSE layer](docs/keymap/mouse.svg)
 
 Move the mouse pointer from the keyboard with
 [Orbital Mouse](https://getreuer.info/posts/keyboards/orbital-mouse). Hold FN,
-then hold Left Shift: the IJKL keys that are arrows on the FN layer now steer
+then hold Left Space: the IJKL keys that are arrows on the FN layer now steer
 the pointer. Same on Mac and Windows.
 
 The pointer has a *heading* (the direction it faces). I and K move it forward
@@ -285,8 +286,8 @@ J/L to curve, or hold J/L to spin in place and then press I to go.
 | M | Release mouse button (end the drag) |
 | SPECIAL key / Right FN | Left click / Right click (from the FN layer) |
 
-Order matters: **FN then Shift** gives the mouse. **Shift then FN** still gives
-Shift+arrows, so text selection with the FN arrows keeps working.
+Order matters: hold **FN first, then Left Space**. Left Shift on the FN layer
+is a plain Shift, so FN + Shift + arrows selects text in either order.
 
 ### Thumb modifier layers (hold Left or Right Space)
 

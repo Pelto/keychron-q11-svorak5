@@ -918,7 +918,8 @@
         "edit_shortcuts": "red",
         "undo_redo": "green",
         "word_nav": "green",
-        "mouse_clicks": "cyan"
+        "mouse_clicks": "cyan",
+        "left_space_mouse": "dim cyan"
       },
       "knob_l": {
         "press": "_______",
@@ -998,7 +999,7 @@
         "KC_HOME": "_______"
       },
       "row4": {
-        "KC_LSFT": "MO(MOUSE)",
+        "KC_LSFT": "KC_LSFT",
         "KC_NUBS": "_______",
         "KC_Z": "LGUI(KC_Z)",
         "KC_X": "SGUI(KC_Z)",
@@ -1018,7 +1019,7 @@
         "KC_LOPT": "_______",
         "KC_LCMD": "_______",
         "MO_FN": "_______",
-        "KC_SPC_L": "_______",
+        "KC_SPC_L": "MO(MOUSE)",
         "KC_SPC_R": "_______",
         "KC_RCMD": "MS_BTN1",
         "MO_FN1": "MS_BTN2",
@@ -1050,7 +1051,8 @@
         "edit_shortcuts": "red",
         "undo_redo": "green",
         "word_nav": "green",
-        "mouse_clicks": "cyan"
+        "mouse_clicks": "cyan",
+        "left_space_mouse": "dim cyan"
       },
       "knob_l": {
         "press": "_______",
@@ -1130,7 +1132,7 @@
         "KC_HOME": "_______"
       },
       "row4": {
-        "KC_LSFT": "MO(MOUSE)",
+        "KC_LSFT": "KC_LSFT",
         "KC_NUBS": "_______",
         "KC_Z": "LCTL(KC_Z)",
         "KC_X": "LCTL(KC_Y)",
@@ -1150,7 +1152,7 @@
         "KC_LWIN": "_______",
         "KC_LALT": "_______",
         "MO_FN": "_______",
-        "KC_SPC_L": "_______",
+        "KC_SPC_L": "MO(MOUSE)",
         "KC_SPC_R": "_______",
         "KC_RALT": "MS_BTN1",
         "MO_FN1": "MS_BTN2",
@@ -1247,7 +1249,7 @@
     {
       "id": 13,
       "name": "MOUSE",
-      "activation": "MO — hold Left Shift while MAC_FN or WIN_FN is active (hold FN first, then Left Shift). Holding Shift first and then FN still gives Shift+arrows for text selection.",
+      "activation": "MO — hold Left Space while MAC_FN or WIN_FN is active (hold FN first, then Left Space). Left Shift on the FN layers is plain Shift, so FN arrows + Shift select text.",
       "note": "Orbital Mouse (getreuer/orbital_mouse module, replaces QMK Mouse Keys). The pointer has a heading: forward/backward move along it, steer left/right rotate it. Same on Mac and Win. Clicks fall through to the FN layer (KC_RCMD/KC_RALT = MS_BTN1 left click, MO_FN1 = MS_BTN2 right click).",
       "rgb": {
         "mode": "custom",
@@ -1257,7 +1259,7 @@
         "slow_fast": "yellow",
         "double_click_drag": "magenta",
         "clicks": "cyan",
-        "left_shift_held": "cyan"
+        "left_space_held": "cyan"
       },
       "row2": {
         "KC_Y": "OM_DBLS",
