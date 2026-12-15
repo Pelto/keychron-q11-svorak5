@@ -918,7 +918,8 @@
         "edit_shortcuts": "red",
         "undo_redo": "green",
         "word_nav": "green",
-        "mouse_clicks": "cyan"
+        "mouse_clicks": "cyan",
+        "left_space_mouse": "dim cyan"
       },
       "knob_l": {
         "press": "_______",
@@ -1050,7 +1051,8 @@
         "edit_shortcuts": "red",
         "undo_redo": "green",
         "word_nav": "green",
-        "mouse_clicks": "cyan"
+        "mouse_clicks": "cyan",
+        "left_space_mouse": "dim cyan"
       },
       "knob_l": {
         "press": "_______",

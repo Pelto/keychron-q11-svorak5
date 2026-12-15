@@ -102,8 +102,8 @@ Detection happens ~1 second after connection via USB descriptor fingerprinting.
 | 4 | WIN_QWERTY | Toggle MC_1 | Cyan |
 | 5 | WIN_SPECIAL | Hold Right Alt | Purple (symbol keys only, rest off) |
 | 6 | NUMPAD | Hold NUMPAD key (double-tap to lock; tap or double-tap to unlock) | Yellow (numpad keys only, rest off) |
-| 7 | MAC_FN | Hold FN (Mac mode) | Off + red F keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks |
-| 8 | WIN_FN | Hold FN (Win mode) | Off + red media keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks |
+| 7 | MAC_FN | Hold FN (Mac mode) | Off + red F keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks, dim cyan Left Space (mouse) |
+| 8 | WIN_FN | Hold FN (Win mode) | Off + red media keys, yellow nav/arrows, red edit/shortcuts, green undo/redo/word-nav, cyan mouse clicks, dim cyan Left Space (mouse) |
 | 9 | MAC_MOD_L | Hold Left Space (Mac) | Off + colored home row mods |
 | 10 | MAC_MOD_R | Hold Right Space (Mac) | Off + colored home row mods |
 | 11 | WIN_MOD_L | Hold Left Space (Win) | Off + colored home row mods |
@@ -252,7 +252,7 @@ thumb keys next to the right space bar become left click (SPECIAL key) and
 right click (right FN key), so you can click under the mouse pointer without
 leaving the keyboard. Both light up cyan. Because the clicks live on the FN
 layer, holding the *right* FN key and pressing the SPECIAL key also gives a
-left click.
+left click. Left Space glows dim cyan as a hint that holding it opens the mouse layer.
 
 ### MOUSE layer (hold FN + Left Space)
 

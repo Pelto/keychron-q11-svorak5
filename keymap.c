@@ -533,6 +533,9 @@ static inline void rgb_set(uint8_t led_min, uint8_t led_max,
 // ── Reactive fade: white flash → base color over FADE_DURATION ms ──
 #define FADE_DURATION 400
 
+// Quarter-brightness cyan: hints at a key that leads further (FN → MOUSE)
+#define RGB_DIM_CYAN 0x00, 0x40, 0x40
+
 // Fade-aware LED setter.  If this LED was recently pressed, blend from
 // white toward (r,g,b) based on elapsed ticks in g_last_hit_tracker.
 static inline void rgb_set_fade(uint8_t led_min, uint8_t led_max,
@@ -637,6 +640,8 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         // Mouse clicks on right thumb keys → cyan
         rgb_set_fade(led_min, led_max, 84, RGB_CYAN);    // SPECIAL key → Left click
         rgb_set_fade(led_min, led_max, 85, RGB_CYAN);    // Right FN key → Right click
+        // Left Space → hold for the MOUSE layer (dim cyan hint)
+        rgb_set_fade(led_min, led_max, 42, RGB_DIM_CYAN);
         // F keys / media keys on top row
         // Mac FN: F1-F12 (red)  Win FN: media/brightness (red)
         rgb_set_fade(led_min, led_max,  1, RGB_RED);  // F1 / BriDn
